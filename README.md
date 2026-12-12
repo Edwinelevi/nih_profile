@@ -1,28 +1,63 @@
+
 # Personal Academic Profile — GitHub Pages
 
-A responsive NIH-biosketch-inspired profile made with plain HTML, CSS and JavaScript.
+A responsive personal academic profile inspired by the NIH biosketch format. The website is developed using HTML, CSS and JavaScript and is published using GitHub Pages.
 
-## Files
-- `index.html` — content and page structure
-- `style.css` — visual design and mobile layout
-- `script.js` — mobile menu, automatic year and contact form behaviour
+## Project Files
 
-## Before publishing
-1. In `script.js`, replace `your.email@example.com` with your real contact email.
-2. Review the academic year, study dates, skills and project descriptions in `index.html`.
-3. Add links to your GitHub profile and repositories if available.
-4. Remove any skill or project claim that you cannot personally explain or demonstrate.
+- `index.html` — Defines the website structure and profile content.
+- `style.css` — Controls the website appearance, colours and responsive layout.
+- `script.js` — Handles the mobile navigation, copyright year and contact form.
+- `README.md` — Provides project information and publishing instructions.
 
-## Contact form behaviour
-GitHub Pages only hosts static files. It cannot run server-side code or directly receive/store form submissions. The JavaScript validates the form and opens the visitor's email application with a pre-filled message. The visitor must press Send. For direct website submissions, connect a form provider such as Formspree; do not put private API keys in a public repository.
+## Website Sections
 
-## Publish using GitHub Pages
-1. Create a new **public** GitHub repository, e.g. `personal-profile`.
-2. Upload `index.html`, `style.css`, `script.js` and `README.md` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose branch `main` and folder `/(root)`, then click **Save**.
-6. Wait for deployment. The address will look like `https://YOUR-USERNAME.github.io/personal-profile/`.
+1. Personal Statement
+2. Education and Training
+3. Experience and Skills
+4. Contributions to Science and Technology
+5. Research and Professional Interests
+6. Contact
 
-## Understanding the code
-HTML defines the sections and form. CSS controls the appearance and responsive layout. JavaScript controls the mobile menu, displays the current year, validates contact details and creates a `mailto:` link.
+## Contact Form
+
+The website includes a contact form implemented using JavaScript.
+
+Visitors can enter their name, email address, subject and message. JavaScript validates the information and prepares an email addressed to:
+
+`matovuedwinelevi@gmail.com`
+
+When a visitor submits the form, their default email application opens with the message prepared. The visitor can review the message and click Send to deliver it.
+
+**Note:** GitHub Pages is a static hosting service. It does not directly process or store contact form submissions. This project uses the visitor's email application to send messages.
+
+## Technologies Used
+
+- HTML5 — Website structure and content.
+- CSS3 — Styling and responsive design.
+- JavaScript — Navigation interaction, automatic copyright year and contact form functionality.
+- GitHub Pages — Website hosting and publishing.
+
+## Publishing with GitHub Pages
+
+1. Create a public repository on GitHub.
+2. Upload the four project files to the repository root.
+3. Open Settings in the repository.
+4. Select Pages.
+5. Under Build and deployment, choose Deploy from a branch.
+6. Select the `main` branch and `/(root)` folder.
+7. Click Save and wait for deployment.
+
+The website address will follow this format:
+
+`https://YOUR-USERNAME.github.io/personal-profile/`
+
+## Understanding the Code
+
+HTML creates the content and structure of the website.
+
+CSS controls the appearance, layout and responsiveness of the website.
+
+JavaScript makes the website interactive. It controls the mobile navigation menu, updates the copyright year automatically and handles the contact form.
+
+GitHub Pages hosts the website online so that other people can access it through a web browser.
