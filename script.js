@@ -1,7 +1,4 @@
 
-// Email address that receives visitors' messages.
-const RECEIVER_EMAIL = "matovuedwinelevi@gmail.com";
-
 // Get the navigation elements.
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -28,8 +25,8 @@ document.getElementById("year").textContent =
 const form = document.getElementById("contactForm");
 const feedback = document.getElementById("feedback");
 
-// Process the visitor's message.
-form.addEventListener("submit", (event) => {
+// Process the visitor's message using Formspree.
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   // Check that all required fields are valid.
@@ -38,22 +35,43 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  // Collect information entered by the visitor.
-  const name = document.getElementById("name").value.trim();
-  const sender = document.getElementById("email").value.trim();
-  const subject = document.getElementById("subject").value.trim();
-  const message = document.getElementById("message").value.trim();
+  // Get the submit button.
+  const submitButton = form.querySelector('button[type="submit"]');
 
-  // Prepare the email message.
-  const body = encodeURIComponent(
-    `Name: ${name}\nReply email: ${sender}\n\nMessage:\n${message}`
-  );
+  // Prevent repeated submissions.
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending...";
 
-  // Open the visitor's email application.
-  window.location.href =
-    `mailto:${RECEIVER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
+  feedback.textContent = "";
 
-  feedback.textContent =
-    "Your email application should open with your message ready. Press Send to deliver it.";
+  try {
+    // Send the form details to Formspree.
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: {
+        Accept: "application/json"
+      }
+    });
+
+    // Check whether Formspree accepted the message.
+    if (response.ok) {
+      feedback.textContent =
+        "Thank you! Your message has been sent successfully.";
+
+      form.reset();
+    } else {
+      feedback.textContent =
+        "Sorry, your message could not be sent. Please try again.";
+    }
+
+  } catch (error) {
+    feedback.textContent =
+      "Connection error. Please check your internet and try again.";
+
+  } finally {
+    // Restore the submit button.
+    submitButton.disabled = false;
+    submitButton.textContent = "Send message ↗";
+  }
 });
-  
